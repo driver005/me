@@ -4,6 +4,17 @@
 @custom-variant group-hover ((@media (hover: hover) and (pointer: fine)) .group &:hover);
 
 :root {
+	--site-live: #ff3b30;
+	--site-bg: #050508;
+	--site-ink: #050508;
+	--site-text: #f7f5ee;
+	--site-surface: #08080c;
+	--field-live: var(--site-live);
+	--field-ink: var(--site-ink);
+	--field-text: var(--site-text);
+	--field-text-color: var(--site-text);
+	--field-surface: var(--site-surface);
+	color-scheme: dark;
 	--bg: #f3f2ee;
 	--bg-2: #e5e4e0;
 	--ink: #0a0a0a;
@@ -55,6 +66,17 @@
 	--sidebar-ring: #0a0a0a;
 }
 
+@media (prefers-color-scheme: light) {
+	:root {
+		--site-live: #ff3b30;
+		--site-bg: #f7f5ee;
+		--site-ink: #f7f5ee;
+		--site-text: #050508;
+		--site-surface: #e9e6dc;
+		color-scheme: light;
+	}
+}
+
 @theme inline {
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
@@ -101,8 +123,8 @@ html,
 body {
 	margin: 0;
 	padding: 0;
-	background: var(--bg);
-	color: var(--ink);
+	background: var(--site-bg, var(--bg));
+	color: var(--site-text, var(--ink));
 	font-family: 'JetBrains Mono', ui-monospace, monospace;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;

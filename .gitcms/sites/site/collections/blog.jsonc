@@ -1,0 +1,64 @@
+{
+  "label": "Blog",
+  "git_path": "/src/content/blog/",
+  "file_extension": ".md",
+  "filename_pattern": "",
+  "collection_type": "flat",
+  "frontmatter_schema": [
+    {
+      "name": "title",
+      "type": "title",
+      "label": "Title",
+      "required": true
+    },
+    {
+      "name": "description",
+      "type": "richtext",
+      "label": "Description",
+      "required": true
+    },
+    {
+      "name": "date",
+      "type": "datetime",
+      "label": "Date",
+      "required": true
+    },
+    {
+      "name": "updated",
+      "type": "datetime",
+      "label": "Updated",
+      "required": false
+    },
+    {
+      "name": "tags",
+      "type": "multiselect",
+      "label": "Tags",
+      "required": true,
+      "options": [
+        "canvas",
+        "sveltekit",
+        "algorithms",
+        "design",
+        "markdown",
+        "mdsvex",
+        "sqlite",
+        "typescript"
+      ],
+      "allowCustom": true,
+      "color": "blue"
+    },
+    {
+      "name": "cover",
+      "type": "image",
+      "label": "Cover",
+      "required": true
+    },
+    {
+      "name": "draft",
+      "type": "boolean",
+      "label": "Draft",
+      "required": false,
+      "default": false
+    }
+  ]
+}

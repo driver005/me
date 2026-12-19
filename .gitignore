@@ -34,3 +34,11 @@ src/lib/paraglide
 
 #Passwords for docs
 env/password.txt
+
+# Local mark archive / SQLite
+data/*.sqlite
+data/*.sqlite-*
+data/*.jsonl
+
+# Storybook
+/storybook-static

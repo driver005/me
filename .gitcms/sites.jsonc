@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "key": "site",
+      "display_name": "a42n.com",
+      "website_url": "https://a42n.com",
+      "root_path": ""
+    }
+  ]
+}

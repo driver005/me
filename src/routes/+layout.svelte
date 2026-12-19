@@ -1,7 +1,9 @@
 <script lang="ts">
 	import '../app.css';
+	import '../lib/design/field-components.css';
 	import { type Snippet } from 'svelte';
-	import PageTransitions from '$lib/design/module/page-transitions.svelte';
+	import SiteExperience from '$lib/design/module/site-experience.svelte';
+	import Cursor from '$lib/components/Cursor.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { social_links } from '$lib/data';
 
@@ -17,7 +19,7 @@
 	};
 </script>
 
-<PageTransitions />
+<SiteExperience />
 
 <!-- {#if !isClonedSite} -->
 <!-- 	<img -->
@@ -33,23 +35,4 @@
 </svelte:head>
 
 {@render children()}
-
-<style>
-	.site-mascot {
-		animation: site-mascot-bob 2.8s ease-in-out infinite;
-	}
-	@keyframes site-mascot-bob {
-		0%,
-		100% {
-			transform: translateY(0);
-		}
-		50% {
-			transform: translateY(-5px);
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.site-mascot {
-			animation: none;
-		}
-	}
-</style>
+<Cursor />

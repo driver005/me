@@ -1,0 +1,33 @@
+{
+  "version": "1.4",
+  "media": {
+    "default_library": "repo_media",
+    "libraries": [
+      {
+        "key": "repo_media",
+        "label": "Repository media",
+        "references": {
+          "write": {
+            "mode": "root_relative",
+            "base_path": "/"
+          },
+          "allow_default_library_fallback": true
+        },
+        "limits": {
+          "max_file_size_mb": 10
+        },
+        "driver": "git",
+        "storage": {
+          "root_path": "static"
+        }
+      }
+    ]
+  },
+  "ssg_framework": "svelte",
+  "frontmatter_format": "yaml",
+  "sitemap_url": "https://a42n.com/sitemap.xml",
+  "publishing_mode": "editorial_workflow",
+  "collections": [
+    "blog"
+  ]
+}

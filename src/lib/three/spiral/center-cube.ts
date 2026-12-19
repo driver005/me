@@ -22,6 +22,11 @@ const ROTATION_SPEED = 0.6;
  * Scene.appendOutput's own doc comment) — but the material still needs its own contrast against
  * whatever ends up behind it, light or dark.
  */
+export interface CenterCubeOptions {
+	color?: number;
+	opaque?: boolean;
+}
+
 export class CenterCube {
 	readonly mesh: THREE.Mesh;
 	private geometry: THREE.BoxGeometry;
@@ -29,22 +34,41 @@ export class CenterCube {
 	private envMap: THREE.Texture;
 	private pmrem: THREE.PMREMGenerator;
 
-	constructor(scene: Scene, size: number) {
+	constructor(scene: Scene, size: number, options: CenterCubeOptions = {}) {
 		this.pmrem = new THREE.PMREMGenerator(scene.renderer);
 		this.envMap = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 		this.geometry = new THREE.BoxGeometry(size, size, size);
-		this.material = new THREE.MeshPhysicalMaterial({
-			color: 0xe8ecf5,
-			metalness: 0.15,
-			roughness: 0.2,
-			clearcoat: 1,
-			clearcoatRoughness: 0.1,
-			envMap: this.envMap,
-			envMapIntensity: 1.6,
-			emissive: 0x1a1a1a,
-			emissiveIntensity: 0.5
-		});
+		if (options.opaque) {
+			const color = options.color ?? 0xff2018;
+			this.material = new THREE.MeshPhysicalMaterial({
+				color,
+				metalness: 0,
+				roughness: 0.55,
+				clearcoat: 0,
+				clearcoatRoughness: 0.6,
+				envMap: this.envMap,
+				envMapIntensity: 0.1,
+				emissive: color,
+				emissiveIntensity: 0.22,
+				transparent: false,
+				opacity: 1,
+				depthWrite: true,
+				depthTest: true
+			});
+		} else {
+			this.material = new THREE.MeshPhysicalMaterial({
+				color: 0xe8ecf5,
+				metalness: 0.15,
+				roughness: 0.2,
+				clearcoat: 1,
+				clearcoatRoughness: 0.1,
+				envMap: this.envMap,
+				envMapIntensity: 1.6,
+				emissive: 0x1a1a1a,
+				emissiveIntensity: 0.5
+			});
+		}
 		this.mesh = new THREE.Mesh(this.geometry, this.material);
 	}
 

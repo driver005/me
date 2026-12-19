@@ -1,0 +1,20 @@
+html,
+body {
+	background: #050508;
+	color: #f7f5ee;
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	-webkit-font-smoothing: antialiased;
+}
+
+.sb-show-main {
+	background: #050508;
+	color: #f7f5ee;
+}
+
+.docs-story {
+	background: #050508;
+}
+
+* {
+	box-sizing: border-box;
+}

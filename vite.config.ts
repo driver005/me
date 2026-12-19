@@ -4,9 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite";
 import glsl from "vite-plugin-glsl";
+import { mdsvex } from "mdsvex";
 
 export default defineConfig({
   plugins: [
+    mdsvex({ extensions: [".md", ".svx"], smart_punctuation: true, highlight: false }),
     tailwindcss(),
     sveltekit(),
     devtoolsJson(),
