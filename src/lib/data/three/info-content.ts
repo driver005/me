@@ -1,19 +1,11 @@
 // Real bio copy (from paraglide messages, the same about_bio_1/about_bio_2 the /about page uses) and
 // real tool list (from $lib/data's own skills array) for the /about page's WebGL-background overlay.
 import { m } from '$lib/paraglide/messages';
-import { skills, social_links } from '$lib/data';
+import { skills } from '$lib/data/about';
+import { social_links } from '$lib/data/site';
+import type { InfoContent, InfoLink } from '$lib/data/types';
 
-export interface InfoLink {
-	label: string;
-	href: string;
-}
-
-export interface InfoContent {
-	paragraphs: string[];
-	tools: string[];
-	awards: string[];
-	links: InfoLink[];
-}
+export type { InfoContent, InfoLink } from '$lib/data/types';
 
 export const INFO_CONTENT: InfoContent = {
 	paragraphs: [m['about.bio_1'](), m['about.bio_2']()],

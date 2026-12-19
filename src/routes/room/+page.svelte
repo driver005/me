@@ -1,7 +1,8 @@
 <script lang="ts">
 	import * as THREE from 'three';
 	import { Canvas } from '@threlte/core';
-	import HomeEngineRoot from '$lib/three/HomeEngineRoot.svelte';
+	import RoomEngineRoot from '$lib/three/RoomEngineRoot.svelte';
+	import { ROOM_SCENE } from '$lib/data/room';
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
@@ -10,7 +11,7 @@
 	import { toggleMode, mode } from 'mode-watcher';
 
 	let isMounted = $state(false);
-	/** True from mount until HomeEngineRoot's own onReady fires — the room's GLTF has loaded AND every
+	/** True from mount until RoomEngineRoot's own onReady fires — the room's GLTF has loaded AND every
 	 *  one of its meshes has been revealed (see room.ts's own revealQueue/onFullyRevealed: staggered one
 	 *  mesh at a time, specifically so their shaders compile gradually instead of in one burst — see that
 	 *  file's own comment for why). Drives the loading overlay below. */
@@ -18,7 +19,7 @@
 	/** "Safe mode" — hides the room model's own joint/rig meshes and its idle smoke curl while on
 	 *  (the default). No UI to flip this in the app currently (the old friendly-mode password gate —
 	 *  see messages/*.json's own now-deleted friendlymode.* keys — was never wired to this page), so
-	 *  it just stays true; kept as real state (not a constant) since HomeEngineRoot already accepts it
+	 *  it just stays true; kept as real state (not a constant) since RoomEngineRoot already accepts it
 	 *  reactively via a prop, ready for a real toggle later. */
 	let friendly = $state(true);
 
@@ -37,7 +38,7 @@
 	});
 
 	// Refreshing/closing the tab mid-load throws away the in-progress GLTF fetch/decode + shader
-	// compile (see HomeEngineRoot's own onReady/compileAsync) — same "unsaved changes" pattern as any
+	// compile (see RoomEngineRoot's own onReady/compileAsync) — same "unsaved changes" pattern as any
 	// other page with real work in flight, just triggered by `loading` instead of a dirty form.
 	function onBeforeUnload(event: BeforeUnloadEvent): void {
 		if (!loading) return;
@@ -87,13 +88,14 @@
 		ontouchstart={(e) => { if (e.touches.length >= 2) { e.preventDefault(); toggleMode(); } }}
 	>
 		<Canvas {createRenderer}>
-			<HomeEngineRoot {friendly} onReady={() => (loading = false)} />
+			<RoomEngineRoot {friendly} onReady={() => (loading = false)} />
 		</Canvas>
 	</div>
 
 	{#if loading}
 		<div
-			class="fixed inset-0 z-50 flex items-center justify-center bg-[#D9CAD1] font-mono text-[10px] uppercase tracking-[0.3em] text-[#555]"
+			class="fixed inset-0 z-50 flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.3em] text-[#555]"
+			style={`background:${ROOM_SCENE.loadingColor}`}
 			transition:fade={{ duration: 400 }}
 		>
 			{m['common.loading_model']()}

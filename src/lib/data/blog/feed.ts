@@ -1,14 +1,7 @@
-import { getAllPosts } from '$lib/blog';
+import { getAllPosts } from './index';
+import type { BlogPost } from '$lib/data/types';
 
-export interface BlogPost {
-	id: string;
-	title: string;
-	link: string;
-	excerpt: string;
-	date: string;
-	dateLabel: string;
-	image?: string;
-}
+export type { BlogPost } from '$lib/data/types';
 
 let cache: { at: number; posts: BlogPost[] } | null = null;
 let inflight: Promise<BlogPost[]> | null = null;

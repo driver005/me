@@ -159,7 +159,7 @@ export interface SmokeOptions {
 }
 
 /**
- * The idle "someone left a cup of coffee/incense going" smoke curl in /home's room — ported from
+ * The idle "someone left a cup of coffee/incense going" smoke curl in /room's room — ported from
  * extra/smoke.svelte. Same idle-timer behavior: starts hidden, waits `idleTimeout` ms, then fills in
  * over `fillDuration` seconds; a middle-click anywhere resets the timer (fades out, waits, fills back
  * in) — the original's own `onMouseDown` easter egg.

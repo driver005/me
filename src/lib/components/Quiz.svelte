@@ -4,13 +4,9 @@
 	import Corners from './Corners.svelte';
 	import Heading from './Heading.svelte';
 	import Text from './Text.svelte';
+	import type { QuizQuestion } from '$lib/data/types';
 
-	export interface QuizQuestion {
-		question: string;
-		options: string[];
-		answer: number;
-		explanation?: string;
-	}
+	export type { QuizQuestion } from '$lib/data/types';
 
 	let {
 		questions = [],

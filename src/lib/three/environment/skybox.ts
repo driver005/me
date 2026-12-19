@@ -6,7 +6,7 @@ const LIGHT_BG = new THREE.Color('#D9CAD1');
 const DARK_BG = new THREE.Color('#000000');
 
 /**
- * /home's background — a solid light/dark background color, a static starfield (dark mode only, per
+ * /room's background — a solid light/dark background color, a static starfield (dark mode only, per
  * the original's own `{#if mode.current === 'dark'}<Stars />{/if}`), and a nebula equirect texture set
  * as the scene's own IBL environment (not the background — the solid color stays that).
  *
@@ -61,10 +61,10 @@ export class Skybox {
 
 	setSize(_width: number, _height: number): void {
 		// No-op now that stars are real 3D geometry instead of an offscreen render target sized to the
-		// viewport — kept as a method since HomeScene's own setSize() calls it unconditionally.
+		// viewport — kept as a method since RoomScene's own setSize() calls it unconditionally.
 	}
 
-	/** Called whenever mode-watcher's own `mode.current` changes (see HomeEngineRoot's own $effect —
+	/** Called whenever mode-watcher's own `mode.current` changes (see RoomEngineRoot's own $effect —
 	 *  this class has no direct dependency on mode-watcher itself, matching the rest of this engine's
 	 *  own "caller passes state in" style rather than each layer reading global state independently). */
 	setDark(isDark: boolean): void {

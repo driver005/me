@@ -197,7 +197,7 @@ export class Room {
 	}
 
 	// GPU resources (geometry/material/texture buffers) aren't disposed here individually —
-	// HomeEngineRoot.svelte's own cleanup calls renderer.forceContextLoss() right after this, which
+	// RoomEngineRoot.svelte's own cleanup calls renderer.forceContextLoss() right after this, which
 	// frees the whole WebGL context (and everything in it) at once. Only non-GPU resources need
 	// explicit cleanup: the DOM <video> elements behind video textures, and KTX2Loader's worker pool.
 	dispose(): void {

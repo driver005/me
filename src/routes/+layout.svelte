@@ -5,7 +5,7 @@
 	import SiteExperience from '$lib/design/module/site-experience.svelte';
 	import Cursor from '$lib/components/Cursor.svelte';
 	import { m } from '$lib/paraglide/messages';
-	import { social_links } from '$lib/data';
+	import { social_links } from '$lib/data/site';
 
 	let { children }: { children: Snippet } = $props();
 

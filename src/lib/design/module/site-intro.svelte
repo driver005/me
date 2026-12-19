@@ -10,7 +10,7 @@
 	import { CHAR_HEIGHT, textToPattern, type CharFieldPattern } from '$lib/works/char-grid';
 	import { GRID_SIZE } from '$lib/const/grid';
 	import { getAnchoredGridLayout } from '$lib/design/field-grid';
-	import { COMPACT_GLYPHS, COMPACT_NAME, MOBILE_GLYPHS } from '$lib/design/test-field-art';
+	import { COMPACT_GLYPHS, COMPACT_NAME, MOBILE_GLYPHS } from '$lib/data/home';
 
 	let { onComplete }: { onComplete: () => void } = $props();
 

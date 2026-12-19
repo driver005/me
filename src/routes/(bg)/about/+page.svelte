@@ -5,7 +5,7 @@
 	import Link from '$lib/components/Link.svelte';
 	import PageBar from '$lib/components/PageBar.svelte';
 	import Text from '$lib/components/Text.svelte';
-	import { INFO_CONTENT } from '$lib/three/info/info-content';
+	import { INFO_CONTENT } from '$lib/data/three';
 	import { m } from '$lib/paraglide/messages';
 	import { GRID_SIZE } from '$lib/const/grid';
 </script>

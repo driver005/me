@@ -4,7 +4,8 @@
 	import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 	import { onMount } from 'svelte';
 	import { mode } from 'mode-watcher';
-	import { HomeScene } from './home-scene';
+	import { RoomScene } from './room-scene';
+	import { ROOM_SCENE } from '$lib/data/room';
 	import {
 		logFullReport,
 		logGPUIdentity,
@@ -15,30 +16,35 @@
 	let { friendly = false, onReady }: { friendly?: boolean; onReady?: () => void } = $props();
 
 	const threlte = useThrelte();
-	// HomeScene.loop() does its own final render via Postprocessing — Threlte must not also auto-render.
+	// RoomScene.loop() does its own final render via Postprocessing — Threlte must not also auto-render.
 	threlte.autoRender.set(false);
 
-	let homeScene: HomeScene | null = null;
+	let homeScene: RoomScene | null = null;
 	let controls: OrbitControls | null = null;
 
 	onMount(() => {
-		const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 1000);
-		camera.position.set(3.5, 3, 2.5);
+		const camera = new THREE.PerspectiveCamera(
+			ROOM_SCENE.camera.fov,
+			1,
+			ROOM_SCENE.camera.near,
+			ROOM_SCENE.camera.far
+		);
+		camera.position.set(...ROOM_SCENE.camera.position);
 		threlte.camera.set(camera);
 
 		controls = new OrbitControls(camera, threlte.renderer.domElement);
-		controls.target.set(0, 0.5, -0.5);
+		controls.target.set(...ROOM_SCENE.controls.target);
 		controls.enablePan = false;
 		controls.enableZoom = true;
 		controls.enableRotate = true;
 		controls.enableDamping = true;
-		controls.dampingFactor = 0.05;
-		controls.minDistance = 3;
-		controls.maxDistance = 10;
-		controls.minPolarAngle = 0;
-		controls.maxPolarAngle = Math.PI / 2;
-		controls.minAzimuthAngle = 0;
-		controls.maxAzimuthAngle = Math.PI / 2;
+		controls.dampingFactor = ROOM_SCENE.controls.dampingFactor;
+		controls.minDistance = ROOM_SCENE.controls.minDistance;
+		controls.maxDistance = ROOM_SCENE.controls.maxDistance;
+		controls.minPolarAngle = ROOM_SCENE.controls.minPolarAngle;
+		controls.maxPolarAngle = ROOM_SCENE.controls.maxPolarAngle;
+		controls.minAzimuthAngle = ROOM_SCENE.controls.minAzimuthAngle;
+		controls.maxAzimuthAngle = ROOM_SCENE.controls.maxAzimuthAngle;
 		controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
 		controls.mouseButtons.MIDDLE = THREE.MOUSE.DOLLY;
 		controls.mouseButtons.RIGHT = null;
@@ -55,7 +61,7 @@
 			}
 			if (import.meta.env.DEV) console.log('[gpu] buildScene() building');
 
-			homeScene = new HomeScene(renderer, threlte.scene, camera, () => {
+			homeScene = new RoomScene(renderer, threlte.scene, camera, () => {
 				logFullReport(renderer, threlte.scene, 'room fully revealed');
 				onReady?.();
 			});

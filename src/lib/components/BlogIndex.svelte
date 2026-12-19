@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { BlogPostSummary } from '$lib/blog';
+	import type { BlogPostSummary } from '$lib/data/types';
+	import { LEGAL_LINKS } from '$lib/data/legal';
 	import Chip from '$lib/components/Chip.svelte';
 	import Corners from '$lib/components/Corners.svelte';
 	import Heading from '$lib/components/Heading.svelte';
@@ -90,6 +91,9 @@
 				<Link href="/works" tone="muted">Work</Link>
 				<Link href="/blog/categories" tone="muted">Categories</Link>
 				<Link href="/write" tone="muted">Write</Link>
+				{#each LEGAL_LINKS as link (link.href)}
+					<Link href={link.href} tone="muted">{link.label}</Link>
+				{/each}
 			</nav>
 		</PageBar>
 	</div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { works } from '$lib/data';
-	import { WORK_NAMES } from '$lib/works/data/names';
+	import { works } from '$lib/data/works';
+	import { WORK_NAMES } from '$lib/data/works';
 	import { CHAR_HEIGHT, CHAR_WIDTH, CHAR_GAP, textToPattern } from '$lib/works/char-grid';
 	import { FIELD_CELL, getFieldGridLayout } from '$lib/design/field-grid';
 	import { findOptimalPath, type GridPoint } from '$lib/works/snake-path';

@@ -9,10 +9,9 @@
 		COMPACT_LAST_NAME,
 		COMPACT_NAME,
 		MOBILE_GLYPHS,
-		TEST_ICON_PATTERNS,
-		TEST_NAME_LINES,
-		testIconPlacements
-	} from '$lib/design/test-field-art';
+		TEST_NAME_LINES
+	} from '$lib/data/home';
+	import { TEST_ICON_PATTERNS, testIconPlacements } from '$lib/design/test-field-art';
 
 	let palette = $state<FieldPalette>(readFieldPalette());
 
@@ -263,7 +262,7 @@
 
 <div class="test-page">
 	<canvas class="test-name-canvas" bind:this={canvasEl} aria-hidden="true"></canvas>
-	<a class="test-cube-wrap" href="/home" aria-label="Adrián Fernández — Home" title="Back to home">
+	<a class="test-cube-wrap" href="/room" aria-label="Adrián Fernández — Room" title="Open the room">
 		<GardenCubeCanvas color={palette.live} opaque />
 	</a>
 	<nav class="test-field-links" aria-label="Site links">

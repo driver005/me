@@ -62,7 +62,7 @@ void main() {
 	gl_FragColor = vec4(col, alpha);
 }`;
 
-/** /home's rain overlay (weather-gated — see HomeScene.ts's own weatherPromise check, ported from
+/** /room's rain overlay (weather-gated — see RoomScene.ts's own weatherPromise check, ported from
  *  extra/default.svelte's own `{#await weatherPromise}`) — a shader-point-cloud of falling drops,
  *  fading in over its own first few seconds once constructed. Ported straight from extra/rain.svelte:
  *  same particle math, same fade-in timing, just wrapped in a plain class instead of a component. */

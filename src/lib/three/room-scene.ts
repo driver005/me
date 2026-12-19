@@ -9,9 +9,9 @@ import { CoffeeSteam } from './effects/coffee-steam';
 import { Postprocessing } from './postprocessing';
 import { timeStep, logRendererInfo, recordLoopFrame } from './shared/gpu-diagnostics';
 
-/** /home's whole 3D scene — constructed once from a renderer/scene/camera handle, driven by a
- *  per-frame `.loop(delta)`, torn down by `.dispose()`. HomeEngineRoot.svelte owns this instance. */
-export class HomeScene {
+/** /room's whole 3D scene — constructed once from a renderer/scene/camera handle, driven by a
+ *  per-frame `.loop(delta)`, torn down by `.dispose()`. RoomEngineRoot.svelte owns this instance. */
+export class RoomScene {
 	private renderer: THREE.WebGLRenderer;
 	private scene: THREE.Scene;
 	private camera: THREE.PerspectiveCamera;
@@ -29,7 +29,7 @@ export class HomeScene {
 	// GPU's first real draw call happens once every material's shader is already compiled instead of
 	// triggering that compilation inline. See buildRestOfScene()'s own comment for why.
 	private renderReady = false;
-	// onReady (hides routes/home/+page.svelte's loading overlay) fires the first time loop() actually
+	// onReady (hides routes/room/+page.svelte's loading overlay) fires the first time loop() actually
 	// renders a frame, not merely when renderReady flips true — those aren't the same moment, since the
 	// render throttle below (loop() can return before rendering on the very frame renderReady flips)
 	// means a frame or two can pass in between. Firing on renderReady alone let the overlay disappear
@@ -92,7 +92,7 @@ export class HomeScene {
 		if (this.disposed) return;
 
 		this.renderReady = true;
-		logRendererInfo(this.renderer, 'HomeScene rest-of-scene built');
+		logRendererInfo(this.renderer, 'RoomScene rest-of-scene built');
 		this.requestRender();
 	}
 
@@ -173,8 +173,8 @@ export class HomeScene {
 		this.coffeeSteam?.loop(delta);
 
 		this.renderAccum += delta;
-		if (this.renderAccum < HomeScene.RENDER_INTERVAL) return;
-		this.renderAccum %= HomeScene.RENDER_INTERVAL;
+		if (this.renderAccum < RoomScene.RENDER_INTERVAL) return;
+		this.renderAccum %= RoomScene.RENDER_INTERVAL;
 		this.renderFrame();
 	}
 

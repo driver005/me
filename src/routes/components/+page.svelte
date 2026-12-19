@@ -23,6 +23,7 @@
 	import Toast from '$lib/components/Toast.svelte';
 	import VideoCard from '$lib/components/VideoCard.svelte';
 	import { GRID_SIZE } from '$lib/const/grid';
+	import { CATALOG_SAMPLES } from '$lib/data/components';
 
 	let inputValue = $state('');
 	let textValue = $state('');
@@ -108,8 +109,9 @@
 
 			<Panel labelledby="spec-flow">
 				<Text id="spec-flow" variant="meta" tone="red">07 / ListRow · Prose</Text>
-				<ListRow index={0} label="field-grid-portfolio" onclick={() => {}} />
-				<ListRow index={1} label="field-grid-portfolio" current onclick={() => {}} />
+				{#each CATALOG_SAMPLES.listRows as row, index (row)}
+					<ListRow {index} label={row} current={index === 1} onclick={() => {}} />
+				{/each}
 				<Prose><p>Prose keeps body copy on the grid.</p></Prose>
 			</Panel>
 
@@ -117,17 +119,9 @@
 				<Text id="spec-media" variant="meta" tone="red">08 / Cover · VideoCard · PostCard</Text>
 				<div class="media-grid">
 					<Cover src="/garden-gallery/home.png" alt="Field grid" ratio="2 / 1" />
-					<VideoCard id="lkGzhR-Cobs" title="GitHub token setup" href="https://www.youtube.com/watch?v=lkGzhR-Cobs" />
+					<VideoCard {...CATALOG_SAMPLES.video} />
 				</div>
-				<PostCard
-					href="/blog/field-grid-portfolio"
-					title="Building the field-grid portfolio"
-					description="How the plus/minus field system became the visual language."
-					dateLabel="2026-12-10"
-					tags={['design', 'canvas']}
-					cover="/garden-gallery/home.png"
-					index={0}
-				/>
+				<PostCard {...CATALOG_SAMPLES.post} index={0} />
 			</Panel>
 		</section>
 	</div>

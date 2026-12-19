@@ -1,30 +1,11 @@
 // Real project data, derived from $lib/data's own `works` array (the single source of truth for
 // title/client/year/category/img/href) plus the extra fields this engine's Gallery/MediaCarousel need
 // that $lib/data doesn't carry yet.
-import { works } from '$lib/data';
-import { m } from '$lib/paraglide/messages';
+import { works } from '$lib/data/works';
+import type { WorkProject } from '$lib/data/types';
 
-export interface WorkProject {
-	slug: string;
-	title: string;
-	year: number;
-	role: string;
-	url: string;
-	description: string;
-	textureUrl: string;
-	/** TODO: no real per-project clip exists yet. Empty on purpose (not a path to a nonexistent file,
-	 *  which real code was actually trying to fetch — the (bg) layout's own preload list AND
-	 *  gallery.ts's own `wantsVideo && project.videoUrl` check, which VideoCard then sets as a real
-	 *  `<video>` element's `src`) — an empty string is falsy, so that check now skips VideoCard
-	 *  entirely instead of constructing one that immediately 404s. Set this to a real `/videos/work/
-	 *  <slug>.mp4` path once actual per-project clips exist. */
-	videoUrl: string;
-	/** Tints the planet's uLightColor/uDarkColor while this project's page is showing
-	 *  (Planet.animate() in planet.ts). TODO: placeholder palette — swap for real per-project brand
-	 *  colors when you have them. */
-	lightColor: string;
-	darkColor: string;
-}
+export type { WorkProject } from '$lib/data/types';
+import { m } from '$lib/paraglide/messages';
 
 /** Fields $lib/data's `works` doesn't carry — full description text, and placeholder
  *  video/color slots (see WorkProject's own TODOs) until real ones exist. */
