@@ -1,6 +1,6 @@
 ---
 title: "Building the field-grid portfolio"
-description: "How the plus/minus field system became the visual language for the works index, marks, and test pages."
+description: "How the plus/minus field system became the visual language for the works index and field pages."
 date: "2026-12-10"
 updated: "2026-12-18"
 tags: ["sveltekit", "canvas", "design"]
@@ -13,7 +13,6 @@ The field grid started as a simple constraint: every piece of the new portfolio 
 ## One grid, many surfaces
 
 - The **works index** draws work names and numbers as plus fields.
-- **Marks** lets visitors paint a small signature into an endless plus/minus world.
 - **Page transitions** paint all fields to plus, then erase them to minus while keeping the next page's active cells alive.
 
 ```ts

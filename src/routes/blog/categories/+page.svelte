@@ -74,7 +74,7 @@
 
 			<section class="categories-controls" aria-label="Category filter">
 				<Corners size={GRID_SIZE} />
-				<Input label="Search category" type="search" bind:value={query} placeholder="design, canvas, sqlite…" />
+				<Input label="Search category" type="search" bind:value={query} placeholder="design, canvas, sveltekit…" />
 				<div class="category-chips">
 					<Chip onclick={() => (activeTag = 'all')} active={activeTag === 'all'}>
 						All ({data.posts.length})

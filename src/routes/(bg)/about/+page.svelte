@@ -20,7 +20,6 @@
 		<nav class="about-nav" aria-label="Info navigation">
 			<Link href="/works" tone="muted">Work</Link>
 			<Link href="/blog" tone="muted">Notes</Link>
-			<Link href="/marks" tone="muted">Marks</Link>
 		</nav>
 	</PageBar>
 

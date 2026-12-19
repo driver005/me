@@ -321,7 +321,7 @@
   },
   "assets": {
     "portrait": "/images/me.jpeg",
-    "seo_preview": "/images/preview_home.jpg",
+    "seo_preview": "/images/preview_home.png",
     "bg_noise": "/textures/bg-engine/noise.png",
     "bg_cracked_planet": "/textures/bg-engine/planet.webp",
     "bg_cracked": "/textures/bg-engine/cracked.webp",

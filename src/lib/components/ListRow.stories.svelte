@@ -5,4 +5,4 @@
 </script>
 <Story name="Default" />
 <Story name="Current" args={{ current: true }} />
-<Story name="Second" args={{ index: 1, label: 'marks-sqlite' }} />
+<Story name="Second" args={{ index: 1, label: 'field-grid-portfolio' }} />

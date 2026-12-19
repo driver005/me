@@ -10,7 +10,7 @@
 	<title>Adrián Fernández — Field Grid Portfolio</title>
 	<meta
 		name="description"
-		content="Adrián Fernández portfolio: selected work, notes and marks on a 24px plus/minus field grid."
+		content="Adrián Fernández portfolio: selected work and notes on a 24px plus/minus field grid."
 	/>
 </svelte:head>
 

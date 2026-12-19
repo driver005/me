@@ -41,7 +41,6 @@
         "design",
         "markdown",
         "mdsvex",
-        "sqlite",
         "typescript"
       ],
       "allowCustom": true,

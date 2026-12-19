@@ -1,10 +1,38 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
+	import { mount, unmount } from 'svelte';
+	import Mermaid from './Mermaid.svelte';
 
 	let { children }: { children?: Snippet } = $props();
+	let rootEl: HTMLDivElement | undefined = $state();
+
+	onMount(() => {
+		if (!rootEl) return;
+		const mounted = new Map<HTMLElement, Record<string, unknown>>();
+		const scan = () => {
+			if (!rootEl) return;
+			rootEl
+				.querySelectorAll('pre > code.language-mermaid, pre.language-mermaid > code')
+				.forEach((code) => {
+					const pre = code.closest('pre');
+					if (!pre) return;
+					const source = code.textContent ?? '';
+					const holder = document.createElement('div');
+					pre.replaceWith(holder);
+					mounted.set(holder, mount(Mermaid, { target: holder, props: { chart: source } }));
+				});
+		};
+		scan();
+		const observer = new MutationObserver(() => scan());
+		observer.observe(rootEl, { childList: true, subtree: true });
+		return () => {
+			observer.disconnect();
+			for (const instance of mounted.values()) void unmount(instance);
+		};
+	});
 </script>
 
-<div class="ui-prose">
+<div class="ui-prose" bind:this={rootEl}>
 	{@render children?.()}
 </div>
 

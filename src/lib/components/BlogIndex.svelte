@@ -37,7 +37,6 @@
 					<nav class="blog-nav" aria-label="Blog navigation">
 						<Link href="/works" tone="muted">Work</Link>
 						<Link href="/blog/categories" tone="muted">Categories</Link>
-						<Link href="/marks" tone="muted">Marks</Link>
 						<Link href="/write" tone="muted">Write</Link>
 					</nav>
 				</div>

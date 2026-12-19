@@ -109,7 +109,7 @@
 			<Panel labelledby="spec-flow">
 				<Text id="spec-flow" variant="meta" tone="red">07 / ListRow · Prose</Text>
 				<ListRow index={0} label="field-grid-portfolio" onclick={() => {}} />
-				<ListRow index={1} label="marks-sqlite" current onclick={() => {}} />
+				<ListRow index={1} label="field-grid-portfolio" current onclick={() => {}} />
 				<Prose><p>Prose keeps body copy on the grid.</p></Prose>
 			</Panel>
 

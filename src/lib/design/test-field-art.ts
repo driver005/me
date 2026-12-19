@@ -61,20 +61,7 @@ export const TEST_FIELD_ICONS: TestFieldIcon[] = [
 			'1111111'
 		]
 	},
-	{
-		id: 'canvas',
-		label: 'Marks',
-		href: '/marks',
-		rows: [
-			'0000000',
-			'0110110',
-			'1001001',
-			'1001001',
-			'1001001',
-			'0110110',
-			'0000000'
-		]
-	}
+
 ];
 
 export function rowsToPattern(rows: string[]): CharFieldPattern {

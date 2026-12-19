@@ -56,3 +56,52 @@ npm run build
 The old garden/work-detail WordPress fetch from `blog.a42n.com` has been replaced by local static posts. External social links to the old blog remain in social-link data if you still want them.
 
 > Note: Connecting the GitHub repository in GitCMS requires signing in to GitCMS and installing its GitHub app. The repository config is already generated; no CMS account login is stored in this repo.
+
+## Diagrams, quizzes and mini games in Markdown
+
+Posts are compiled with mdsvex, so Svelte components and SVG diagrams work inside `.md` files.
+
+### Mermaid diagrams
+
+Use a `mermaid` code fence:
+
+````md
+```mermaid
+flowchart LR
+  A[Markdown] --> B[mdsvex] --> C[Svelte]
+```
+````
+
+Or render directly with the component:
+
+```md
+<script>
+  import Mermaid from '$lib/components/Mermaid.svelte';
+</script>
+
+<Mermaid chart={`sequenceDiagram
+  User->>Blog: open note
+`} />
+```
+
+### Interactive blocks
+
+Import components inside the note's `<script>` block and use them as tags:
+
+```md
+<script>
+  import Quiz from '$lib/components/Quiz.svelte';
+  import MemoryGame from '$lib/components/MemoryGame.svelte';
+  import SnakeGame from '$lib/components/SnakeGame.svelte';
+
+  const questions = [
+    { question: 'Pick one', options: ['A', 'B'], answer: 0, explanation: 'Because.' }
+  ];
+</script>
+
+<Quiz {questions} />
+<MemoryGame />
+<SnakeGame />
+```
+
+All three are self-contained, theme-aware (light/dark), keyboard-friendly and touch controls are included for Snake.
