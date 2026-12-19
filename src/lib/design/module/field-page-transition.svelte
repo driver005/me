@@ -3,7 +3,7 @@
 	import { onNavigate } from '$app/navigation';
 	import { tick } from 'svelte';
 	import { readFieldPalette, type FieldPalette } from '$lib/design/field-theme';
-	import { testFieldKeepCells } from '$lib/design/test-field-art';
+	import { testFieldKeepCells } from '$lib/pages/home/test-field-art';
 
 	const PAINT_DURATION = 720;
 	const PAINT_HOLD = 140;

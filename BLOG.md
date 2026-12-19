@@ -76,7 +76,7 @@ Or render directly with the component:
 
 ```md
 <script>
-  import Mermaid from '$lib/components/Mermaid.svelte';
+  import Mermaid from '$lib/pages/blog/Mermaid.svelte';
 </script>
 
 <Mermaid chart={`sequenceDiagram
@@ -90,9 +90,9 @@ Import components inside the note's `<script>` block and use them as tags:
 
 ```md
 <script>
-  import Quiz from '$lib/components/Quiz.svelte';
-  import MemoryGame from '$lib/components/MemoryGame.svelte';
-  import SnakeGame from '$lib/components/SnakeGame.svelte';
+  import Quiz from '$lib/pages/blog/Quiz.svelte';
+  import MemoryGame from '$lib/pages/blog/MemoryGame.svelte';
+  import SnakeGame from '$lib/pages/blog/SnakeGame.svelte';
 
   const questions = [
     { question: 'Pick one', options: ['A', 'B'], answer: 0, explanation: 'Because.' }

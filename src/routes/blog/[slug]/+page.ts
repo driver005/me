@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
-import { getBlogPost } from '$lib/data/blog';
+import { getBlogPost } from '$lib/pages/blog';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = true;
 
 export const entries: EntryGenerator = async () => {
-	const { getAllPosts } = await import('$lib/data/blog');
+	const { getAllPosts } = await import('$lib/pages/blog');
 	const posts = await getAllPosts();
 	return posts.map((post) => ({ slug: post.slug }));
 };

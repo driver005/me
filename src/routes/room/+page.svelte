@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as THREE from 'three';
 	import { Canvas } from '@threlte/core';
-	import RoomEngineRoot from '$lib/three/RoomEngineRoot.svelte';
-	import { ROOM_SCENE } from '$lib/data/room';
+	import RoomEngineRoot from '$lib/pages/room/RoomEngineRoot.svelte';
+	import { ROOM_SCENE } from '$lib/pages/room/data';
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';

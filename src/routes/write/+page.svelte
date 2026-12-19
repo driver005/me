@@ -12,7 +12,7 @@
 	import Corners from '$lib/components/Corners.svelte';
 	import Input from '$lib/components/Input.svelte';
 	import Stripe from '$lib/components/Stripe.svelte';
-	import WriteGateLayout from '$lib/components/WriteGateLayout.svelte';
+	import WriteGateLayout from '$lib/pages/write/WriteGateLayout.svelte';
 
 	type RepoFile = { name: string; path: string; sha: string };
 	type Status = { kind: 'idle' | 'ok' | 'error'; text: string };
@@ -27,7 +27,7 @@
 
 	const API = 'https://api.github.com';
 
-	import { WRITE_VIDEOS } from '$lib/data/write';
+	import { WRITE_VIDEOS } from '$lib/pages/write/data';
 
 	const videos = WRITE_VIDEOS;
 

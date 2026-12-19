@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { ThrelteContext } from '@threlte/core';
 import type { Layer } from './shared/layer';
-import type { PointerState, SceneUniforms } from '$lib/data/types';
+import type { PointerState, SceneUniforms } from '$lib/types';
 import { createFullscreenTriangle } from './shared/fullscreen-triangle';
 
 

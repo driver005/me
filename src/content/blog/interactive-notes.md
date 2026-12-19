@@ -36,9 +36,9 @@ sequenceDiagram
 ## Quiz
 
 <script>
-  import Quiz from '$lib/components/Quiz.svelte';
-  import MemoryGame from '$lib/components/MemoryGame.svelte';
-  import SnakeGame from '$lib/components/SnakeGame.svelte';
+  import Quiz from '$lib/pages/blog/Quiz.svelte';
+  import MemoryGame from '$lib/pages/blog/MemoryGame.svelte';
+  import SnakeGame from '$lib/pages/blog/SnakeGame.svelte';
 
   const questions = [
     {

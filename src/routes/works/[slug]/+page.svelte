@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { works } from '$lib/data/works';
-	import { WORK_PROJECTS } from '$lib/data/three';
-	import { workDisplayName as displayName, WORK_PATTERNS } from '$lib/data/works';
-		import { patternToGrid, type LifeGrid } from '$lib/game-of-life/life';
-	import { fetchBlogPosts, type BlogPost } from '$lib/data/blog/feed';
+	import { works } from '$lib/pages/works/data';
+	import { WORK_PROJECTS } from '$lib/three/data';
+	import { workDisplayName as displayName, WORK_PATTERNS } from '$lib/pages/works/data';
+		import { patternToGrid, type LifeGrid } from '$lib/pages/works/life';
+	import { fetchBlogPosts, type BlogPost } from '$lib/pages/blog/feed';
 	import Button from '$lib/components/Button.svelte';
 	import Heading from '$lib/components/Heading.svelte';
 	import Link from '$lib/components/Link.svelte';

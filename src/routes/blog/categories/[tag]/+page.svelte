@@ -8,7 +8,7 @@
 	import PageBar from '$lib/components/PageBar.svelte';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import { GRID_SIZE } from '$lib/const/grid';
-	import { textToPattern } from '$lib/works/char-grid';
+	import { textToPattern } from '$lib/design/char-grid';
 
 	let { data }: { data: PageData } = $props();
 

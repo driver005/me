@@ -1,4 +1,4 @@
-import { getAllPosts } from '$lib/data/blog';
+import { getAllPosts } from '$lib/pages/blog';
 
 export const prerender = true;
 

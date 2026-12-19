@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PageData } from './$types';
-	import BlogIndex from '$lib/components/BlogIndex.svelte';
-	import HomeFieldHero from '$lib/components/HomeFieldHero.svelte';
+	import BlogIndex from '$lib/pages/blog/BlogIndex.svelte';
+	import HomeFieldHero from '$lib/pages/home/HomeFieldHero.svelte';
 
 	let { data }: { data: PageData } = $props();
 </script>

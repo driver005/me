@@ -1,7 +1,7 @@
 import type { StorybookConfig } from '@storybook/sveltekit';
 
 const config: StorybookConfig = {
-	stories: ['../src/lib/components/**/*.stories.@(svelte)'],
+	stories: ['../src/lib/**/*.stories.@(svelte)'],
 	framework: {
 		name: '@storybook/sveltekit',
 		options: {}

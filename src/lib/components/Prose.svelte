@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import { mount, unmount } from 'svelte';
-	import Mermaid from './Mermaid.svelte';
+	import Mermaid from '$lib/pages/blog/Mermaid.svelte';
 
 	let { children }: { children?: Snippet } = $props();
 	let rootEl: HTMLDivElement | undefined = $state();
