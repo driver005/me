@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Cell from './Cell.svelte';
 
 	type Props = Omit<HTMLButtonAttributes, 'children'> & {

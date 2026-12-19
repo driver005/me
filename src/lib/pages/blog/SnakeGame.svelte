@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
 	import Corners from '$lib/components/Corners.svelte';
 	import Text from '$lib/components/Text.svelte';

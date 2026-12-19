@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { HTMLInputAttributes } from 'svelte/elements';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Cell from './Cell.svelte';
 	import Text from './Text.svelte';
 

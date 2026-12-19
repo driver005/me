@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Text from './Text.svelte';
 
 	let {

@@ -10,7 +10,7 @@
 	import Prose from '$lib/components/Prose.svelte';
 	import Stripe from '$lib/components/Stripe.svelte';
 	import Text from '$lib/components/Text.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let { data }: { data: PageData } = $props();
 	let Content = $derived(data.component);

@@ -1,4 +1,4 @@
-import { GRID_SIZE } from '$lib/const/grid';
+import { GRID_SIZE } from '$lib/design/grid';
 
 // Canonical field-grid cell size shared by full-screen page fields (works, marks, test, transitions).
 export const FIELD_CELL = GRID_SIZE;

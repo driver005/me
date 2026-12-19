@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import SiteIntro from '$lib/design/module/site-intro.svelte';
-	import FieldPageTransition from '$lib/design/module/field-page-transition.svelte';
-	import SiteMusicControl from '$lib/design/module/site-music-control.svelte';
+	import SiteIntro from '$lib/components/shell/site-intro.svelte';
+	import FieldPageTransition from '$lib/components/shell/field-page-transition.svelte';
+	import SiteMusicControl from '$lib/components/shell/site-music-control.svelte';
 	import {
 		initSiteMusic,
 		SITE_INTRO_KEY,

@@ -11,7 +11,7 @@
 	import PostCard from '$lib/components/PostCard.svelte';
 	import Stripe from '$lib/components/Stripe.svelte';
 	import Text from '$lib/components/Text.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let { posts }: { posts: BlogPostSummary[] } = $props();
 	let query = $state('');

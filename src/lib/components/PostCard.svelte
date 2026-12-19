@@ -5,7 +5,7 @@
 	import Corners from './Corners.svelte';
 	import Heading from './Heading.svelte';
 	import Text from './Text.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let {
 		href,

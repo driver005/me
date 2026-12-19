@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CHAR_HEIGHT, textToPattern, type CharFieldPattern } from '$lib/design/char-grid';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let {
 		text = '',

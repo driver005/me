@@ -10,7 +10,7 @@
 	import PageBar from '$lib/components/PageBar.svelte';
 	import PostCard from '$lib/components/PostCard.svelte';
 	import Text from '$lib/components/Text.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let { data }: { data: PageData } = $props();
 	let query = $state('');

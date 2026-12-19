@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import 'easymde/dist/easymde.min.css';
 	import '@fortawesome/fontawesome-free/css/all.min.css';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
 	import Checkbox from '$lib/components/Checkbox.svelte';
 	import Cover from '$lib/components/Cover.svelte';

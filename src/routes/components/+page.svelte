@@ -22,7 +22,7 @@
 	import Textarea from '$lib/components/Textarea.svelte';
 	import Toast from '$lib/components/Toast.svelte';
 	import VideoCard from '$lib/components/VideoCard.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import { CATALOG_SAMPLES } from '$lib/pages/components/data';
 
 	let inputValue = $state('');

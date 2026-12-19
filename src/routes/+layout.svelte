@@ -2,7 +2,7 @@
 	import '../app.css';
 	import '../lib/design/field-components.css';
 	import { type Snippet } from 'svelte';
-	import SiteExperience from '$lib/design/module/site-experience.svelte';
+	import SiteExperience from '$lib/components/shell/site-experience.svelte';
 	import Cursor from '$lib/components/Cursor.svelte';
 	import { m } from '$lib/paraglide/messages';
 	import { social_links } from '$lib/data/site';

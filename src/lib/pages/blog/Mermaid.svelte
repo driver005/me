@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import { renderMermaid } from '$lib/pages/blog/mermaid';
 	import Corners from '$lib/components/Corners.svelte';
 	import Text from '$lib/components/Text.svelte';

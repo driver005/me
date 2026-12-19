@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Cell from './Cell.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	let {
 		src,

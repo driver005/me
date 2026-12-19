@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
 	import Corners from '$lib/components/Corners.svelte';
 	import Heading from '$lib/components/Heading.svelte';

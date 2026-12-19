@@ -7,7 +7,7 @@
 	import Text from '$lib/components/Text.svelte';
 	import { INFO_CONTENT } from '$lib/pages/about/info-content';
 	import { m } from '$lib/paraglide/messages';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 </script>
 
 <svelte:head>

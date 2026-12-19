@@ -8,7 +8,7 @@
 		startSiteMusic
 	} from '$lib/audio/site-music';
 	import { CHAR_HEIGHT, textToPattern, type CharFieldPattern } from '$lib/design/char-grid';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 	import { getAnchoredGridLayout } from '$lib/design/field-grid';
 	import { COMPACT_GLYPHS, COMPACT_NAME, MOBILE_GLYPHS } from '$lib/pages/home/data';
 

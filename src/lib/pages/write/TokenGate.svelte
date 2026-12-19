@@ -3,7 +3,7 @@
 	import Checkbox from '$lib/components/Checkbox.svelte';
 	import Input from '$lib/components/Input.svelte';
 	import Status from '$lib/components/Status.svelte';
-	import { GRID_SIZE } from '$lib/const/grid';
+	import { GRID_SIZE } from '$lib/design/grid';
 
 	type GateStatus = { kind: 'idle' | 'ok' | 'error'; text: string };
 
