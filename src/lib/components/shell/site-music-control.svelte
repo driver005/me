@@ -44,4 +44,10 @@
 		bottom: 14px;
 		z-index: 320;
 	}
+
+	.site-sound-wrap :global(.field-button) {
+		--field-live: var(--work-chrome-live, var(--site-live, #ff3b30));
+		--field-ink: var(--work-chrome-ink, var(--site-ink, #050508));
+		--field-text: var(--work-chrome-text, var(--site-text, #f7f5ee));
+	}
 </style>

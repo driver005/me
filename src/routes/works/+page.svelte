@@ -1,7 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { works } from '$lib/pages/works/data';
-	import { WORK_NAMES } from '$lib/pages/works/data';
+	import Link from '$lib/components/Link.svelte';
+	import PageBar from '$lib/components/PageBar.svelte';
+	import Text from '$lib/components/Text.svelte';
+	import WorkCard from '$lib/components/WorkCard.svelte';
+	import { GRID_SIZE } from '$lib/design/grid';
+	import { LEGAL_LINKS } from '$lib/pages/legal/data';
+	import { works, WORK_CARD_NOTES, WORK_NAMES, workDisplayName } from '$lib/pages/works/data';
 	import { CHAR_HEIGHT, CHAR_WIDTH, CHAR_GAP, textToPattern } from '$lib/design/char-grid';
 	import { FIELD_CELL, getFieldGridLayout } from '$lib/design/field-grid';
 	import { findOptimalPath, type GridPoint } from '$lib/pages/works/snake-path';
@@ -51,6 +56,19 @@
 			text: isLight ? '#050508' : '#f7f5ee',
 			snake: isLight ? '#12a150' : '#4ade80',
 			food: isLight ? RED : '#c084fc'
+		};
+	});
+
+	$effect(() => {
+		if (typeof document === 'undefined') return;
+		const root = document.documentElement;
+		root.style.setProperty('--work-chrome-live', palette.live);
+		root.style.setProperty('--work-chrome-ink', palette.ink);
+		root.style.setProperty('--work-chrome-text', palette.text);
+		return () => {
+			root.style.removeProperty('--work-chrome-live');
+			root.style.removeProperty('--work-chrome-ink');
+			root.style.removeProperty('--work-chrome-text');
 		};
 	});
 
@@ -514,11 +532,21 @@
 	<div
 		class="works-root"
 		class:is-light={isLight}
-		style={`--field-live:${palette.live};--field-ink:${palette.ink};--field-text:${palette.text};--cell:${cellSize}px;`}
+		style={`--field-live:${palette.live};--field-ink:${palette.ink};--field-text:${palette.text};--field-text-color:${palette.text};--field-surface:${isLight ? '#e9e6dc' : '#08080c'};--grid:${GRID_SIZE}px;--cell:${cellSize}px;`}
 	>
 		<canvas class="wf-bg" bind:this={canvasEl} aria-hidden="true"></canvas>
 
 		<div class="works-page" bind:this={pageEl}>
+			<PageBar tag="header">
+				<Link href="/" tone="muted" direction="back">Home</Link>
+				<Text variant="meta" tone="muted">Selected work / {String(works.length).padStart(2, '0')}</Text>
+				<nav class="wf-top-nav" aria-label="Work navigation">
+					<Link href="/about" tone="muted">About</Link>
+					<Link href="/blog" tone="muted">Notes</Link>
+					<Link href="/write" tone="muted">Write</Link>
+				</nav>
+			</PageBar>
+
 			<main class="wf-main">
 			<ol class="wf-list" aria-label="Selected projects">
 				{#each workRows as row (row.name)}
@@ -561,6 +589,38 @@
 				{/each}
 			</ol>
 			</main>
+
+			<section class="works-notes" aria-label="Project notes">
+				<div class="works-notes__head">
+					<Text variant="meta" tone="red">Project notes</Text>
+					<Text variant="meta" tone="muted">Selected work / {String(works.length).padStart(2, '0')}</Text>
+				</div>
+				<div class="works-grid">
+					{#each works as work, index (work.title)}
+						<WorkCard
+							href={`/works/${work.title}`}
+							title={workDisplayName(work.title)}
+							description={WORK_CARD_NOTES[work.title] ?? ''}
+							index={index}
+							year={work.year}
+							category={work.category}
+							cover={`/garden-gallery/${work.title}.png`}
+							externalHref={work.href}
+						/>
+					{/each}
+				</div>
+			</section>
+
+			<PageBar tag="footer">
+				<Link href="/" tone="muted" direction="back">Home</Link>
+				<nav class="wf-top-nav" aria-label="Footer navigation">
+					<Link href="/about" tone="muted">About</Link>
+					<Link href="/blog" tone="muted">Notes</Link>
+					{#each LEGAL_LINKS as link (link.href)}
+						<Link href={link.href} tone="muted">{link.label}</Link>
+					{/each}
+				</nav>
+			</PageBar>
 		</div>
 	</div>
 
@@ -571,11 +631,19 @@
 	}
 
 	.works-root {
+		--field-live: var(--site-live, #ff3b30);
+		--field-ink: var(--site-ink, #050508);
+		--field-text: var(--site-text, #f7f5ee);
+		--field-text-color: var(--site-text, #f7f5ee);
+		--field-surface: var(--site-surface, #08080c);
 		position: fixed;
 		inset: 0;
 		z-index: 1;
 		overflow: hidden;
 		background: var(--field-ink);
+		color: var(--field-text);
+		font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+		-webkit-font-smoothing: antialiased;
 	}
 
 	.works-page {
@@ -606,7 +674,7 @@
 		flex-direction: column;
 		justify-content: center;
 		width: 100%;
-		min-height: 100svh;
+		min-height: calc(100svh - 120px);
 		margin: 0;
 		padding: calc(var(--cell) * 2) 0 calc(var(--cell) * 5);
 		box-sizing: border-box;
@@ -676,6 +744,65 @@
 	@media (prefers-reduced-motion: reduce) {
 		.wf-link {
 			transition: none;
+		}
+	}
+
+	.wf-top-nav {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 18px;
+	}
+
+	.works-notes {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		flex-direction: column;
+		gap: var(--grid);
+		width: calc(var(--grid) * 47);
+		max-width: 100%;
+		margin: 0 auto;
+		padding: calc(var(--grid) * 3) var(--grid) calc(var(--grid) * 4);
+		box-sizing: border-box;
+	}
+
+	.works-notes__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 8px 18px;
+	}
+
+	.works-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--grid);
+	}
+
+	@media (max-width: 1180px) {
+		.works-notes {
+			width: calc(var(--grid) * 35);
+		}
+	}
+
+	@media (max-width: 1040px) {
+		.works-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 880px) {
+		.works-notes {
+			width: calc(var(--grid) * 31);
+		}
+	}
+
+	@media (max-width: 760px) {
+		.works-notes {
+			width: calc(var(--grid) * 14);
+			padding-top: calc(var(--grid) * 2);
 		}
 	}
 </style>

@@ -7,24 +7,28 @@
 		alt = '',
 		ratio = '16 / 9',
 		mobileRatio = ratio,
-		corners = true
+		corners = true,
+		bleed = false
 	}: {
 		src: string;
 		alt?: string;
 		ratio?: string;
 		mobileRatio?: string;
 		corners?: boolean;
+		bleed?: boolean;
 	} = $props();
 
 	let frameWidth = $state(0);
 	let frameHeight = $state(0);
-	const colCount = $derived(Math.max(2, Math.floor((frameWidth - GRID_SIZE * 2) / GRID_SIZE)));
-	const rowCount = $derived(Math.max(2, Math.floor((frameHeight - GRID_SIZE * 2) / GRID_SIZE)));
+	const colInset = $derived(bleed ? 0 : GRID_SIZE * 2);
+	const rowInset = $derived(bleed ? 0 : GRID_SIZE * 2);
+	const colCount = $derived(Math.max(2, Math.floor((frameWidth - colInset) / GRID_SIZE)));
+	const rowCount = $derived(Math.max(2, Math.floor((frameHeight - rowInset) / GRID_SIZE)));
 	const colCells = $derived(Array.from({ length: colCount }, (_, index) => index));
 	const rowCells = $derived(Array.from({ length: rowCount }, (_, index) => index));
 </script>
 
-<figure class="ui-cover" style={`--grid:${GRID_SIZE}px;--ratio:${ratio};--ratio-mobile:${mobileRatio};`}>
+<figure class="ui-cover" class:is-bleed={bleed} style={`--grid:${GRID_SIZE}px;--ratio:${ratio};--ratio-mobile:${mobileRatio};`}>
 	{#if corners}
 		<span class="ui-cover__frame" aria-hidden="true" bind:clientWidth={frameWidth} bind:clientHeight={frameHeight}>
 			<span class="ui-cover__row">
@@ -94,6 +98,66 @@
 		width: var(--grid);
 		height: auto;
 		min-height: 0;
+	}
+
+
+	.ui-cover.is-bleed {
+		position: relative;
+	}
+
+	.ui-cover.is-bleed .ui-cover__frame {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.ui-cover.is-bleed .ui-cover__row {
+		position: absolute;
+		left: calc(var(--grid) * -1);
+		z-index: 2;
+		width: calc(100% + var(--grid) * 2);
+		height: var(--grid);
+	}
+
+	.ui-cover.is-bleed .ui-cover__row:first-child {
+		top: calc(var(--grid) * -1);
+	}
+
+	.ui-cover.is-bleed .ui-cover__row:last-child {
+		bottom: calc(var(--grid) * -1);
+	}
+
+	.ui-cover.is-bleed .ui-cover__mid {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.ui-cover.is-bleed .ui-cover__col {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		z-index: 2;
+		width: var(--grid);
+		height: auto;
+	}
+
+	.ui-cover.is-bleed .ui-cover__col:first-child {
+		left: calc(var(--grid) * -1);
+	}
+
+	.ui-cover.is-bleed .ui-cover__col:last-child {
+		right: calc(var(--grid) * -1);
+	}
+
+	.ui-cover.is-bleed .ui-cover__mid img {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		height: auto;
+		flex: none;
 	}
 
 	@media (max-width: 760px) {

@@ -21,14 +21,6 @@ export const INFO_CONTENT: InfoContent = {
 		{ label: m['dock.contact.x'](), href: social_links.twitter },
 		{ label: m['dock.contact.instagram'](), href: social_links.instagram },
 		{ label: m['dock.contact.linkedin'](), href: social_links.linkedin },
-		{ label: m['dock.contact.blog'](), href: social_links.blog },
-		// segerman.dev — the site this whole (bg) WebGL background/its raymarched planets/its UI
-		// mannerisms were built as a from-scratch reimplementation of (see the (bg) group's own README/
-		// git history) — credited directly rather than just in CREDITS.md, since a visitor reading this
-		// bio has no other way to find the original.
-		{ label: m['common.segerman_dev_label'](), href: m['links.segerman_dev']() },
-		// jsulpis/realtime-planet-shader — the GPL-3.0 raymarched planet shaders this project's own
-		// Home/About/skills backgrounds are ported from (see CREDITS.md at the repo root).
-		{ label: m['common.planet_shader_label'](), href: m['links.planet_shader_repo']() }
+		{ label: m['dock.contact.blog'](), href: social_links.blog }
 	]
 };
