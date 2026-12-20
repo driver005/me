@@ -6,11 +6,22 @@
 
 	type Props = Omit<HTMLButtonAttributes, 'children'> & {
 		label: string;
+		lead?: string;
+		trail?: string;
 		variant?: 'solid' | 'outline' | 'ghost';
 		size?: 'sm' | 'md';
 	};
 
-	let { label, variant = 'solid', size = 'md', type = 'button', onclick, ...rest }: Props = $props();
+	let {
+		label,
+		lead = '',
+		trail = '',
+		variant = 'solid',
+		size = 'md',
+		type = 'button',
+		onclick,
+		...rest
+	}: Props = $props();
 
 	let burstCount = $state(0);
 	let clicking = $state(false);
@@ -40,12 +51,16 @@
 	class="field-button field-button--{variant} field-button--{size}"
 	class:is-bursting={clicking}
 	style={`--btn-cell:${GRID_SIZE}px`}
-	aria-label={label}
+	aria-label={lead || trail ? `${lead || trail}: ${label}` : label}
 	onclick={handleClick}
 	{...rest}
 >
 	<span class="field-button__edge" aria-hidden="true">
-		<Cell plus size={GRID_SIZE} />
+		{#if lead}
+			<span class="field-button__mark">{lead}</span>
+		{:else}
+			<Cell plus size={GRID_SIZE} />
+		{/if}
 	</span>
 	<span class="field-button__chars">
 		{#each chars as char, index (index)}
@@ -55,7 +70,11 @@
 		{/each}
 	</span>
 	<span class="field-button__edge" aria-hidden="true">
-		<Cell plus size={GRID_SIZE} />
+		{#if trail}
+			<span class="field-button__mark">{trail}</span>
+		{:else}
+			<Cell plus size={GRID_SIZE} />
+		{/if}
 	</span>
 	{#key burstCount}
 		{#if clicking}
@@ -96,6 +115,20 @@
 		width: var(--btn-cell);
 		height: var(--btn-cell);
 		line-height: 0;
+	}
+
+	.field-button__mark {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--btn-cell);
+		height: var(--btn-cell);
+		background: var(--field-live, #ff3b30);
+		color: var(--field-ink, #050508);
+		font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 12px;
+		font-weight: 700;
+		line-height: 1;
 	}
 
 	.field-button__chars {

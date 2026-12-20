@@ -292,7 +292,7 @@
 		position: relative;
 		z-index: 2;
 		width: 100%;
-		height: 100svh;
+		height: calc(100svh - var(--grid) * 5);
 		min-height: 520px;
 		overflow: hidden;
 		background: transparent;
@@ -339,42 +339,16 @@
 		transform: translate(-50%, -50%);
 		pointer-events: auto;
 		-webkit-tap-highlight-color: transparent;
-		animation: cube-blink 3.4s ease-in-out infinite;
 	}
 
 	.test-cube-wrap:hover,
 	.test-cube-wrap:focus-visible {
-		animation: none;
 		filter: drop-shadow(0 0 22px rgba(255, 59, 48, 0.55));
 	}
 
 	.test-cube-wrap:focus-visible {
 		outline: 2px solid #ff3b30;
 		outline-offset: 12px;
-	}
-
-	@keyframes cube-blink {
-		0%,
-		28%,
-		36%,
-		44%,
-		100% {
-			opacity: 1;
-			transform: translate(-50%, -50%) scale(1);
-			filter: drop-shadow(0 0 0 rgba(255, 59, 48, 0));
-		}
-		32%,
-		40% {
-			opacity: 0.22;
-			transform: translate(-50%, -50%) scale(0.96);
-			filter: drop-shadow(0 0 20px rgba(255, 59, 48, 0.75));
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.test-cube-wrap {
-			animation: none;
-		}
 	}
 
 	@media (max-width: 760px) {

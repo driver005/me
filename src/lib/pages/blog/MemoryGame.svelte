@@ -2,7 +2,7 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
-	import Corners from '$lib/components/Corners.svelte';
+	import FieldFrame from '$lib/components/FieldFrame.svelte';
 	import Text from '$lib/components/Text.svelte';
 
 	type Tile = { id: number; symbol: string };
@@ -63,9 +63,10 @@
 	onDestroy(() => timers.forEach(clearTimeout));
 </script>
 
-<section class="ui-memory" style={`--grid:${GRID_SIZE}px`} aria-label="Memory game">
-	<Corners size={GRID_SIZE} />
-	<div class="ui-memory__head">
+<div class="ui-memory-frame" style={`--grid:${GRID_SIZE}px`}>
+	<FieldFrame>
+		<section class="ui-memory" aria-label="Memory game">
+			<div class="ui-memory__head">
 		<Text variant="meta" tone="red">Memory</Text>
 		<Text variant="meta" tone="muted">{matched.size / 2} / {totalPairs} pairs · {moves} moves</Text>
 	</div>
@@ -90,9 +91,16 @@
 		</Text>
 		<Button label="Reset" size="sm" variant="outline" onclick={shuffle} />
 	</div>
-</section>
+		</section>
+	</FieldFrame>
+</div>
 
 <style>
+	.ui-memory-frame {
+		width: 100%;
+		margin: calc(var(--grid) * 2) 0;
+	}
+
 	.ui-memory {
 		--field-live: var(--site-live, #ff3b30);
 		--field-ink: var(--site-ink, #050508);
@@ -103,9 +111,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--grid);
-		width: fit-content;
+		width: 100%;
 		max-width: 100%;
-		margin: calc(var(--grid) * 2) auto;
+		margin: 0;
 		padding: var(--grid);
 		box-sizing: border-box;
 		background: var(--site-surface, #08080c);
@@ -125,6 +133,7 @@
 		display: grid;
 		grid-template-columns: repeat(4, calc(var(--grid) * 2));
 		grid-auto-rows: calc(var(--grid) * 2);
+		margin: 0 auto;
 	}
 
 	.ui-memory__tile {
@@ -165,5 +174,19 @@
 	.ui-memory__tile.is-found {
 		background-color: color-mix(in srgb, var(--site-live, #ff3b30) 16%, var(--site-bg, #050508));
 		color: var(--site-live, #ff3b30);
+	}
+
+	@media (max-width: 760px) {
+		.ui-memory__board {
+			grid-template-columns: repeat(4, var(--grid));
+			grid-auto-rows: var(--grid);
+			justify-content: center;
+		}
+
+		.ui-memory__tile {
+			width: var(--grid);
+			height: var(--grid);
+			font-size: 13px;
+		}
 	}
 </style>

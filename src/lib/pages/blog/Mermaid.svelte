@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { GRID_SIZE } from '$lib/design/grid';
 	import { renderMermaid } from '$lib/pages/blog/mermaid';
-	import Corners from '$lib/components/Corners.svelte';
+	import FieldFrame from '$lib/components/FieldFrame.svelte';
 	import Text from '$lib/components/Text.svelte';
 
 	let {
@@ -57,32 +57,40 @@
 	});
 </script>
 
-<figure class="ui-mermaid" style={`--grid:${GRID_SIZE}px`}>
-	<Corners size={GRID_SIZE} />
-	<figcaption class="ui-mermaid__head">
-		<Text variant="meta" tone="red">Diagram</Text>
-		<Text variant="meta" tone="muted">{label}</Text>
-	</figcaption>
-	{#if loading}
-		<Text variant="caption" tone="muted">Rendering diagram…</Text>
-	{/if}
-	{#if error}
-		<Text variant="caption" tone="error">{error}</Text>
-		<pre class="ui-mermaid__fallback"><code>{chart}</code></pre>
-	{/if}
-	<div
-		class="ui-mermaid__canvas"
-		class:is-loading={loading}
-		bind:this={containerEl}
-		role="img"
-		aria-label={label}
-	></div>
-	{#if caption}
-		<Text variant="caption" tone="muted">{caption}</Text>
-	{/if}
-</figure>
+<div class="ui-mermaid-frame" style={`--grid:${GRID_SIZE}px`}>
+	<FieldFrame>
+		<figure class="ui-mermaid">
+			<figcaption class="ui-mermaid__head">
+				<Text variant="meta" tone="red">Diagram</Text>
+				<Text variant="meta" tone="muted">{label}</Text>
+			</figcaption>
+			{#if loading}
+				<Text variant="caption" tone="muted">Rendering diagram…</Text>
+			{/if}
+			{#if error}
+				<Text variant="caption" tone="error">{error}</Text>
+				<pre class="ui-mermaid__fallback"><code>{chart}</code></pre>
+			{/if}
+			<div
+				class="ui-mermaid__canvas"
+				class:is-loading={loading}
+				bind:this={containerEl}
+				role="img"
+				aria-label={label}
+			></div>
+			{#if caption}
+				<Text variant="caption" tone="muted">{caption}</Text>
+			{/if}
+		</figure>
+	</FieldFrame>
+</div>
 
 <style>
+	.ui-mermaid-frame {
+		width: 100%;
+		margin: calc(var(--grid) * 2) 0;
+	}
+
 	.ui-mermaid {
 		--field-live: var(--site-live, #ff3b30);
 		--field-ink: var(--site-ink, #050508);
@@ -94,7 +102,7 @@
 		flex-direction: column;
 		gap: var(--grid);
 		width: 100%;
-		margin: calc(var(--grid) * 2) 0;
+		margin: 0;
 		padding: var(--grid);
 		box-sizing: border-box;
 		background: var(--site-surface, #08080c);

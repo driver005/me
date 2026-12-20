@@ -2,7 +2,7 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
-	import Corners from '$lib/components/Corners.svelte';
+	import FieldFrame from '$lib/components/FieldFrame.svelte';
 	import Text from '$lib/components/Text.svelte';
 
 	const COLS = 10;
@@ -191,15 +191,15 @@
 	});
 </script>
 
-<section
-	class="ui-snake"
-	style={`--grid:${GRID_SIZE}px`}
-	aria-label="Snake mini game"
-	tabindex="-1"
-	onkeydown={onKeydown}
->
-	<Corners size={GRID_SIZE} />
-	<div class="ui-snake__head">
+<div class="ui-snake-frame" style={`--grid:${GRID_SIZE}px`}>
+	<FieldFrame>
+		<section
+			class="ui-snake"
+			aria-label="Snake mini game"
+			tabindex="-1"
+			onkeydown={onKeydown}
+		>
+			<div class="ui-snake__head">
 		<Text variant="meta" tone="red">Snake</Text>
 		<Text variant="meta" tone="muted">Score {score} · Best {best}</Text>
 	</div>
@@ -229,9 +229,16 @@
 		<button type="button" class="is-down" aria-label="Down" onclick={() => turn(0, 1)}>↓</button>
 		<button type="button" class="is-right" aria-label="Right" onclick={() => turn(1, 0)}>→</button>
 	</div>
-</section>
+		</section>
+	</FieldFrame>
+</div>
 
 <style>
+	.ui-snake-frame {
+		width: 100%;
+		margin: calc(var(--grid) * 2) 0;
+	}
+
 	.ui-snake {
 		--field-live: var(--site-live, #ff3b30);
 		--field-ink: var(--site-ink, #050508);
@@ -242,9 +249,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--grid);
-		width: fit-content;
+		width: 100%;
 		max-width: 100%;
-		margin: calc(var(--grid) * 2) auto;
+		margin: 0;
 		padding: var(--grid);
 		box-sizing: border-box;
 		background: var(--site-surface, #08080c);
@@ -266,6 +273,7 @@
 		width: 100%;
 		max-width: calc(var(--grid) * 10);
 		height: auto;
+		margin: 0 auto;
 		image-rendering: pixelated;
 	}
 

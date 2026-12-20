@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { GRID_SIZE } from '$lib/design/grid';
 	import Button from '$lib/components/Button.svelte';
-	import Corners from '$lib/components/Corners.svelte';
+	import FieldFrame from '$lib/components/FieldFrame.svelte';
 	import Heading from '$lib/components/Heading.svelte';
 	import Text from '$lib/components/Text.svelte';
 	import type { QuizQuestion } from '$lib/types';
@@ -56,9 +56,10 @@
 	}
 </script>
 
-<section class="ui-quiz" style={`--grid:${GRID_SIZE}px`} aria-label={title}>
-	<Corners size={GRID_SIZE} />
-	<div class="ui-quiz__head">
+<div class="ui-quiz-frame" style={`--grid:${GRID_SIZE}px`}>
+	<FieldFrame>
+		<section class="ui-quiz" aria-label={title}>
+			<div class="ui-quiz__head">
 		<Text variant="meta" tone="red">{title}</Text>
 		{#if !done && questions.length}
 			<Text variant="meta" tone="muted">
@@ -84,16 +85,17 @@
 		<div class="ui-quiz__options" role="group" aria-label="Answers">
 			{#each current.options as option, optionIndex (optionIndex)}
 				{@const state = !answered ? 'idle' : optionIndex === current.answer ? 'correct' : optionIndex === selected ? 'wrong' : 'idle'}
-				<button
-					type="button"
-					class="ui-quiz__option is-{state}"
-					class:is-selected={selected === optionIndex}
-					disabled={answered}
-					onclick={() => choose(optionIndex)}
-				>
-					<span class="ui-quiz__key">{letters[optionIndex] ?? optionIndex + 1}</span>
-					<span class="ui-quiz__label">{option}</span>
-				</button>
+				{@const key = letters[optionIndex] ?? String(optionIndex + 1)}
+				<span class="ui-quiz__option is-{state}">
+					<Button
+						label={option}
+						lead={key}
+						trail={key}
+						variant="outline"
+						disabled={answered}
+						onclick={() => choose(optionIndex)}
+					/>
+				</span>
 			{/each}
 		</div>
 		{#if answered}
@@ -116,9 +118,16 @@
 			{/if}
 		</div>
 	{/if}
-</section>
+		</section>
+	</FieldFrame>
+</div>
 
 <style>
+	.ui-quiz-frame {
+		width: 100%;
+		margin: calc(var(--grid) * 2) 0;
+	}
+
 	.ui-quiz {
 		--field-live: var(--site-live, #ff3b30);
 		--field-ink: var(--site-ink, #050508);
@@ -130,7 +139,7 @@
 		flex-direction: column;
 		gap: var(--grid);
 		width: 100%;
-		margin: calc(var(--grid) * 2) 0;
+		margin: 0;
 		padding: var(--grid);
 		box-sizing: border-box;
 		background: var(--site-surface, #08080c);
@@ -147,77 +156,38 @@
 	.ui-quiz__question :global(.ui-heading) {
 		font-size: 26px;
 		line-height: calc(var(--grid) * 2);
+		overflow-wrap: anywhere;
 	}
 
 	.ui-quiz__options {
 		display: flex;
 		flex-direction: column;
+		align-items: flex-start;
 		gap: 8px;
 	}
 
 	.ui-quiz__option {
-		display: grid;
-		grid-template-columns: var(--grid) minmax(0, 1fr);
-		align-items: center;
-		gap: 12px;
-		width: 100%;
-		min-height: calc(var(--grid) * 2);
-		padding: 0;
-		border: 1px solid color-mix(in srgb, var(--site-text, #f7f5ee) 18%, transparent);
-		border-radius: 0;
-		background: var(--site-bg, #050508);
-		color: var(--site-text, #f7f5ee);
-		font-family: 'JetBrains Mono', ui-monospace, monospace;
-		font-size: 12px;
-		line-height: var(--grid);
-		text-align: left;
-		cursor: pointer;
-		transition:
-			background-color 90ms linear,
-			color 90ms linear,
-			border-color 90ms linear;
-	}
-
-	.ui-quiz__option:hover:not(:disabled),
-	.ui-quiz__option:focus-visible {
-		border-color: var(--site-live, #ff3b30);
-		outline: none;
-	}
-
-	.ui-quiz__option:focus-visible {
-		outline: 1px dotted var(--site-live, #ff3b30);
-		outline-offset: 3px;
-	}
-
-	.ui-quiz__key {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: var(--grid);
-		height: var(--grid);
-		background: var(--site-live, #ff3b30);
-		color: var(--site-ink, #050508);
-		font-size: 10px;
-		font-weight: 700;
-	}
-
-	.ui-quiz__label {
 		display: block;
-		padding: 12px 12px 12px 0;
 	}
 
-	.ui-quiz__option.is-correct {
-		border-color: #2f9e63;
-		background: color-mix(in srgb, #2f9e63 16%, var(--site-bg, #050508));
+	.ui-quiz__option.is-correct :global(.field-button__chars) {
+		opacity: 1;
 	}
 
-	.ui-quiz__option.is-wrong {
-		border-color: var(--site-live, #ff3b30);
-		background: color-mix(in srgb, var(--site-live, #ff3b30) 14%, var(--site-bg, #050508));
+	.ui-quiz__option.is-correct :global(.field-button__char) {
+		color: #2f9e63;
 	}
 
-	.ui-quiz__option:disabled {
-		cursor: default;
+	.ui-quiz__option.is-correct :global(.field-button__mark) {
+		background: #2f9e63;
+	}
+
+	.ui-quiz__option.is-wrong :global(.field-button__chars) {
+		opacity: 1;
+	}
+
+	.ui-quiz__option.is-wrong :global(.field-button__char) {
+		color: var(--site-live, #ff3b30);
 	}
 
 	.ui-quiz__feedback {
@@ -232,5 +202,16 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--grid);
+	}
+
+	@media (max-width: 760px) {
+		.ui-quiz {
+			padding: var(--grid) 0;
+		}
+
+		.ui-quiz__question :global(.ui-heading) {
+			font-size: 18px;
+			line-height: var(--grid);
+		}
 	}
 </style>
