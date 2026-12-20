@@ -101,7 +101,8 @@
 	}
 
 	.field-input__control {
-		flex: 1;
+		flex: 1 1 0;
+		width: 0;
 		height: var(--grid);
 		min-width: 0;
 		box-sizing: border-box;

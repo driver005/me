@@ -6,12 +6,15 @@
 	import Button from '$lib/components/Button.svelte';
 	import Checkbox from '$lib/components/Checkbox.svelte';
 	import Cover from '$lib/components/Cover.svelte';
+	import GridBackdrop from '$lib/components/GridBackdrop.svelte';
 	import FileInput from '$lib/components/FileInput.svelte';
+	import Link from '$lib/components/Link.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
+	import PageBar from '$lib/components/PageBar.svelte';
 	import Status from '$lib/components/Status.svelte';
 	import Corners from '$lib/components/Corners.svelte';
 	import Input from '$lib/components/Input.svelte';
-	import Stripe from '$lib/components/Stripe.svelte';
+	import Text from '$lib/components/Text.svelte';
 	import WriteGateLayout from '$lib/pages/write/WriteGateLayout.svelte';
 
 	type RepoFile = { name: string; path: string; sha: string };
@@ -512,7 +515,7 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<div class="write-page">
+<div class="write-page" style={`--grid:${GRID_SIZE}px`}>
 	{#if !authed}
 		<WriteGateLayout
 			bind:token
@@ -526,18 +529,30 @@
 			}}
 		/>
 	{:else}
-		<main class="wr-main">
-			<section class="wr-workspace">
+		<GridBackdrop anchorSelector=".write-inner" />
+		<div class="write-inner">
+			<PageBar tag="header">
+				<Link href="/" tone="muted" direction="back">Home</Link>
+				<Text variant="meta" tone="muted">Write — Markdown editor</Text>
+				<nav class="wr-nav" aria-label="Write navigation">
+					<Link href="/blog" tone="muted">All notes</Link>
+				</nav>
+			</PageBar>
+
+			<main class="wr-main">
 				{#if status.text}
-					<Status kind={status.kind} text={status.text} />
+					<div class="wr-status">
+						<Status kind={status.kind} text={status.text} />
+					</div>
 				{/if}
 
 				<div class="wr-layout">
-					<aside class="wr-index field-field-bg" aria-label="Blog posts">
+					<aside class="wr-index" aria-label="Blog posts">
 						<Corners size={GRID_SIZE} />
-						<div class="wr-index-head">
+						<header class="wr-panel-head wr-index-head">
+							<Text variant="meta" tone="red">Notes / {String(posts.length).padStart(2, '0')}</Text>
 							<div class="wr-index-actions">
-								<Button size="sm" label="+ New" onclick={newPost} />
+								<Button size="sm" label="New" onclick={newPost} />
 								<Button
 									size="sm"
 									variant="ghost"
@@ -546,7 +561,7 @@
 									disabled={loadingList}
 								/>
 							</div>
-						</div>
+						</header>
 						<ol class="wr-post-list">
 							{#each posts as post, i (post.path)}
 								<li>
@@ -559,17 +574,20 @@
 									/>
 								</li>
 							{:else}
-								<li class="wr-empty">No posts in src/content/blog.</li>
+								<li class="wr-empty">
+									<Text variant="caption" tone="muted">No posts in src/content/blog.</Text>
+								</li>
 							{/each}
 						</ol>
-						<div class="wr-index-cells" aria-hidden="true">
-							<Stripe count={7} seed={0} size={GRID_SIZE} />
-						</div>
 					</aside>
 
-					<section class="wr-editor field-field-bg" aria-label="Post editor">
+					<section class="wr-editor" aria-label="Post editor">
 						<Corners size={GRID_SIZE} />
-						<header class="wr-editor-head">
+						<header class="wr-panel-head wr-editor-head">
+							<div class="wr-editor-title">
+								<Text variant="meta" tone="red">{mode === 'edit' ? 'Edit note' : 'New note'}</Text>
+								<Text variant="meta" tone="muted">{slug || 'untitled'}</Text>
+							</div>
 							<Button
 								variant="solid"
 								label={busy ? 'Pushing' : 'Publish'}
@@ -583,19 +601,19 @@
 								<Input label="Title" bind:value={title} placeholder="Post title" />
 							</div>
 							<div class="wr-field">
-								<Input label="Slug / filename" bind:value={slug} placeholder="my-post" spellcheck="false" />
+								<Input label="Date" type="date" bind:value={date} />
 							</div>
 							<div class="wr-field">
-								<Input label="Date" type="date" bind:value={date} />
+								<Input label="Slug / filename" bind:value={slug} placeholder="my-post" spellcheck="false" />
 							</div>
 							<div class="wr-field">
 								<Input label="Tags" bind:value={tags} placeholder="sveltekit, notes" />
 							</div>
 							<div class="wr-field">
-								<Input label="Description" bind:value={description} placeholder="Short summary" />
+								<Input label="Cover path" bind:value={cover} placeholder="/blog/cover.png" spellcheck="false" />
 							</div>
 							<div class="wr-field">
-								<Input label="Cover path" bind:value={cover} placeholder="/blog/cover.png" spellcheck="false" />
+								<Input label="Description" bind:value={description} placeholder="Short summary" />
 							</div>
 							<div class="wr-upload">
 								<FileInput
@@ -612,7 +630,8 @@
 						</div>
 
 						<div class="wr-editor-body">
-							<div class="wr-editor-host field-field-bg">
+							<Text variant="meta" tone="muted">Markdown body</Text>
+							<div class="wr-editor-host">
 								<textarea bind:this={editorTextarea} aria-label="Markdown body"></textarea>
 							</div>
 						</div>
@@ -624,8 +643,8 @@
 						{/if}
 					</section>
 				</div>
-			</section>
-		</main>
+			</main>
+		</div>
 	{/if}
 </div>
 
@@ -636,6 +655,11 @@
 	}
 
 	.write-page {
+		--field-live: var(--site-live, #ff3b30);
+		--field-ink: var(--site-ink, #050508);
+		--field-text: var(--site-text, #f7f5ee);
+		--field-text-color: var(--site-text, #f7f5ee);
+		--field-surface: var(--site-surface, #08080c);
 		position: relative;
 		min-height: 100svh;
 		background: var(--site-bg, #050508);
@@ -644,210 +668,182 @@
 		-webkit-font-smoothing: antialiased;
 	}
 
-	.wr-main {
+	.write-inner {
 		position: relative;
 		z-index: 2;
-		width: min(100%, 1360px);
+		width: calc(var(--grid) * 47);
+		max-width: 100%;
 		margin: 0 auto;
-		padding: 42px clamp(14px, 3.2vw, 42px) 90px;
+		padding: var(--grid);
 		box-sizing: border-box;
 	}
 
-	.wr-workspace {
-		position: relative;
+	.wr-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 18px;
+	}
+
+	.wr-main {
+		margin-top: calc(var(--grid) * 2);
+	}
+
+	.wr-status {
+		margin-bottom: var(--grid);
 	}
 
 	.wr-layout {
 		display: grid;
-		grid-template-columns: 300px minmax(0, 1fr);
-		gap: 20px;
+		grid-template-columns: calc(var(--grid) * 11) minmax(0, 1fr);
+		gap: var(--grid);
 		align-items: start;
+	}
+
+	.wr-index,
+	.wr-editor {
+		--field-live: var(--site-live, #ff3b30);
+		--field-ink: var(--site-ink, #050508);
+		--field-text: var(--site-text, #f7f5ee);
+		--field-text-color: var(--site-text, #f7f5ee);
+		--field-surface: var(--site-surface, #08080c);
+		position: relative;
+		box-sizing: border-box;
+		padding: var(--grid);
+		background: var(--site-surface, #08080c);
+		min-width: 0;
 	}
 
 	.wr-index {
 		position: sticky;
-		top: 70px;
+		top: var(--grid);
+	}
 
-		padding: 24px;
-		box-sizing: border-box;
+	.wr-editor {
+		display: flex;
+		flex-direction: column;
+		gap: var(--grid);
+	}
+
+	.wr-panel-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 12px 18px;
+		padding-bottom: 12px;
+		border-bottom: 1px dotted color-mix(in srgb, var(--site-live, #ff3b30) 26%, transparent);
 	}
 
 	.wr-index-head {
-		display: flex;
-		justify-content: flex-end;
-		padding-bottom: 11px;
-		border-bottom: 1px dotted rgba(255, 59, 48, 0.24);
+		flex-direction: column;
+		align-items: flex-start;
 	}
 
 	.wr-index-actions {
 		display: flex;
-		flex-wrap: wrap;
-		justify-content: flex-end;
-		gap: 4px;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.wr-editor-title {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		min-width: 0;
 	}
 
 	.wr-post-list {
 		display: flex;
 		flex-direction: column;
-		margin: 10px 0 0;
+		gap: 0;
+		margin: calc(var(--grid) / 2) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.wr-post-row {
-		display: grid;
-		grid-template-columns: 20px minmax(0, 1fr) 12px;
-		align-items: center;
-		gap: 7px;
-		width: 100%;
-		padding: 8px 3px;
-		border: 0;
-		border-bottom: 1px dotted rgba(247, 245, 238, 0.09);
-		border-radius: 0;
-		background: transparent;
-		color: color-mix(in srgb, var(--site-text, #f7f5ee) 76%, transparent);
-		font: inherit;
-		font-size: 9.5px;
-		line-height: 1.35;
-		text-align: left;
-		cursor: pointer;
-	}
-
-	.wr-post-num {
-		color: var(--site-live, #ff3b30);
-		font-size: 8px;
-	}
-
-	.wr-post-title {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.wr-post-arrow {
-		color: var(--site-live, #ff3b30);
-		opacity: 0;
-	}
-
-	.wr-post-row:hover,
-	.wr-post-row:focus-visible,
-	.wr-post-row.is-current {
-		background: color-mix(in srgb, var(--site-live, #ff3b30) 10%, transparent);
-		color: var(--site-text, #f7f5ee);
-		outline: none;
-	}
-
-	.wr-post-row.is-current .wr-post-arrow,
-	.wr-post-row:hover .wr-post-arrow {
-		opacity: 1;
-	}
-
 	.wr-empty {
-		padding: 12px 3px;
-		color: color-mix(in srgb, var(--site-text, #f7f5ee) 45%, transparent);
-		font-size: 9px;
-		line-height: 1.5;
-	}
-
-	.wr-index-cells {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 3px;
-		margin-top: 18px;
-		padding-top: 12px;
-		border-top: 1px dotted color-mix(in srgb, var(--site-live, #ff3b30) 22%, transparent);
-	}
-
-	.wr-editor {
-		position: relative;
-		min-width: 0;
-
-		padding: 18px;
-		box-sizing: border-box;
-	}
-
-	.wr-editor-head {
-		display: flex;
-		justify-content: flex-end;
-		padding-bottom: 16px;
-		margin-bottom: 16px;
-		border-bottom: 1px dotted rgba(255, 59, 48, 0.24);
+		padding: 12px 0;
 	}
 
 	.wr-meta-grid {
 		display: grid;
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 13px 12px;
-		padding-bottom: 16px;
-		border-bottom: 1px dotted rgba(247, 245, 238, 0.1);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--grid);
+		align-items: start;
 	}
 
-	.wr-field {
+	.wr-field,
+	.wr-upload,
+	.wr-check--draft {
 		min-width: 0;
-	}
-
-	.wr-upload {
-		display: flex;
-		flex-direction: column;
-		gap: 7px;
-		min-width: 0;
-	}
-
-	.wr-field-label {
-		color: color-mix(in srgb, var(--site-text, #f7f5ee) 52%, transparent);
-		font-size: 8px;
-		letter-spacing: 0.11em;
-		line-height: 1;
-		text-transform: uppercase;
 	}
 
 	.wr-field--wide {
 		grid-column: span 2;
 	}
-	.wr-check--draft {
+
+	.wr-upload {
 		display: flex;
-		align-items: flex-end;
-		grid-column: span 2;
-		padding-bottom: 7px;
+		flex-direction: column;
+		gap: 0;
 	}
 
-	.wr-file {
-		width: 100%;
-		min-height: 36px;
-		box-sizing: border-box;
-		padding: 7px;
-		border: 0;
-		background: var(--site-surface, #08080c);
-		color: color-mix(in srgb, var(--site-text, #f7f5ee) 72%, transparent);
-		font: inherit;
-		font-size: 9px;
+	.wr-check--draft {
+		display: flex;
+		align-items: center;
+		min-height: calc(var(--grid) * 2);
 	}
 
 	.wr-editor-body {
-		margin-top: 16px;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--grid) / 2);
+		min-width: 0;
 	}
 
 	.wr-editor-host {
-		border: 0;
-		background: var(--site-surface, #08080c);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		overflow: hidden;
+		background: var(--site-bg, #050508);
 		color: var(--site-text, #f7f5ee);
 	}
 
 	.wr-editor-host :global(.EasyMDEContainer) {
 		display: block;
+		width: 100%;
+		max-width: 100%;
 	}
 
 	.wr-editor-host :global(.editor-toolbar) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0;
+		padding: 6px 8px;
 		border: 0;
-		border-bottom: 1px dotted rgba(255, 59, 48, 0.28);
-		background: var(--site-surface, #08080c);
+		border-bottom: 1px dotted color-mix(in srgb, var(--site-live, #ff3b30) 28%, transparent);
+		background: var(--site-bg, #050508);
 		opacity: 1;
 	}
 
+	.wr-editor-host :global(.editor-toolbar::before),
+	.wr-editor-host :global(.editor-toolbar::after) {
+		display: none;
+	}
+
 	.wr-editor-host :global(.editor-toolbar button) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: var(--grid);
+		height: var(--grid);
+		padding: 0;
 		color: var(--site-text, #f7f5ee) !important;
 		border: 0;
 		border-radius: 0;
+		background: transparent;
 	}
 
 	.wr-editor-host :global(.editor-toolbar button:hover),
@@ -858,17 +854,26 @@
 	}
 
 	.wr-editor-host :global(.editor-toolbar i.separator) {
+		width: 1px;
+		margin: 4px 6px;
 		border-color: color-mix(in srgb, var(--site-text, #f7f5ee) 18%, transparent);
 	}
 
 	.wr-editor-host :global(.EasyMDEContainer .CodeMirror) {
+		width: 100%;
+		max-width: 100%;
 		border: 0;
-		background: var(--site-surface, #08080c);
+		background: var(--site-bg, #050508);
 		color: var(--site-text, #f7f5ee);
 		font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 11.5px;
-		line-height: 1.7;
-		padding: 8px 6px;
+		font-size: 12px;
+		line-height: var(--grid);
+		padding: var(--grid);
+		box-sizing: border-box;
+	}
+
+	.wr-editor-host :global(.EasyMDEContainer .CodeMirror-scroll) {
+		min-height: auto;
 	}
 
 	.wr-editor-host :global(.EasyMDEContainer .CodeMirror-cursor) {
@@ -886,7 +891,7 @@
 	.wr-editor-host :global(.cm-s-easymde .cm-link),
 	.wr-editor-host :global(.cm-s-easymde .cm-url),
 	.wr-editor-host :global(.cm-s-easymde .cm-string) {
-		color: #ffb18a;
+		color: color-mix(in srgb, var(--site-live, #ff3b30) 55%, var(--site-text, #f7f5ee));
 	}
 
 	.wr-editor-host :global(.cm-s-easymde .cm-quote) {
@@ -899,20 +904,22 @@
 	}
 
 	.wr-editor-host :global(.editor-statusbar) {
+		padding: 0 var(--grid);
 		border-top: 1px dotted color-mix(in srgb, var(--site-live, #ff3b30) 22%, transparent);
-		background: var(--site-surface, #08080c);
+		background: var(--site-bg, #050508);
 		color: color-mix(in srgb, var(--site-text, #f7f5ee) 52%, transparent);
-		font-size: 8.5px;
+		font-size: 10px;
+		line-height: var(--grid);
 	}
 
 	.wr-editor-host :global(.editor-preview),
 	.wr-editor-host :global(.editor-preview-side) {
 		border-color: color-mix(in srgb, var(--site-live, #ff3b30) 30%, transparent);
-		background: var(--site-surface, #08080c);
+		background: var(--site-bg, #050508);
 		color: var(--site-text, #f7f5ee);
 		font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-		font-size: 11px;
-		line-height: 1.7;
+		font-size: 12px;
+		line-height: var(--grid);
 	}
 
 	.wr-editor-host :global(.editor-preview h1),
@@ -925,8 +932,8 @@
 
 	.wr-editor-host :global(.editor-preview pre),
 	.wr-editor-host :global(.editor-preview-side pre) {
-		background: var(--site-bg, #050508);
-		border: 1px dotted rgba(255, 59, 48, 0.25);
+		background: var(--site-surface, #08080c);
+		border: 1px dotted color-mix(in srgb, var(--site-live, #ff3b30) 25%, transparent);
 	}
 
 	.wr-editor-host :global(.editor-preview a),
@@ -938,21 +945,17 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		margin-top: 14px;
-		padding-top: 12px;
-		border-top: 1px dotted rgba(247, 245, 238, 0.1);
-		color: color-mix(in srgb, var(--site-text, #f7f5ee) 52%, transparent);
-		font-size: 9px;
+		padding-top: var(--grid);
+		border-top: 1px dotted color-mix(in srgb, var(--site-text, #f7f5ee) 12%, transparent);
 	}
 
-	.wr-cover img {
-		width: 128px;
-		height: 72px;
-		object-fit: cover;
-		border: 1px dotted rgba(255, 59, 48, 0.38);
+	@media (max-width: 1180px) {
+		.write-inner {
+			width: calc(var(--grid) * 35);
+		}
 	}
 
-	@media (max-width: 1000px) {
+	@media (max-width: 1040px) {
 		.wr-layout {
 			grid-template-columns: 1fr;
 		}
@@ -961,46 +964,56 @@
 			position: static;
 		}
 
-		.wr-post-list {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0 12px;
+		.wr-index-head {
+			flex-direction: row;
+			align-items: center;
 		}
 
-		.wr-meta-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-
-	}
-
-	@media (max-width: 680px) {
-		.wr-main {
-			padding: 22px 12px 70px;
-		}
-
-	.wr-connect-body {
-			grid-template-columns: 1fr;
-		}
-
-		.wr-editor {
-			padding: 13px;
-		}
-
-		.wr-meta-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.wr-field--wide,
-		.wr-check--draft {
-			grid-column: auto;
-		}
-
-		.wr-editor-host :global(.editor-toolbar) {
+		.wr-index-actions {
+			flex-direction: row;
 			flex-wrap: wrap;
 		}
 
-		.wr-details-grid {
+		.wr-post-list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 16px;
+		}
+	}
+
+	@media (max-width: 880px) {
+		.write-inner {
+			width: calc(var(--grid) * 31);
+		}
+
+		.wr-meta-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.wr-field--wide {
+			grid-column: span 2;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.write-inner {
+			width: calc(var(--grid) * 14);
+		}
+
+		.wr-post-list {
 			grid-template-columns: 1fr;
+		}
+
+		.wr-meta-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.wr-field--wide {
+			grid-column: auto;
+		}
+
+		.wr-editor-host :global(.EasyMDEContainer .CodeMirror) {
+			padding: 12px;
 		}
 	}
 </style>

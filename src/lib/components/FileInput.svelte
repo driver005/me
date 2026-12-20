@@ -19,8 +19,8 @@
 	<span class="ui-file__row">
 		<Cell plus size={GRID_SIZE} />
 		<span class="ui-file__body">
-			<input id={resolvedId} class="ui-file__control" type="file" {...rest} />
 			<Text variant="caption" tone="muted">{value || 'Choose file…'}</Text>
+			<input id={resolvedId} class="ui-file__control" type="file" {...rest} />
 		</span>
 		<Cell plus size={GRID_SIZE} />
 	</span>
@@ -41,36 +41,43 @@
 	}
 
 	.ui-file__body {
+		position: relative;
 		display: flex;
-		flex: 1;
+		flex: 1 1 0;
 		align-items: center;
-		gap: 8px;
 		min-width: 0;
 		height: var(--grid);
 		padding: 0 calc(var(--grid) / 2);
 		box-sizing: border-box;
+		overflow: hidden;
 		background: var(--field-ink, #050508);
 	}
 
-	.ui-file__control {
-		max-width: 100%;
-		border: 0;
-		background: transparent;
-		color: var(--field-text, #f7f5ee);
-		font: inherit;
-		font-size: 11px;
-		line-height: var(--grid);
+	.ui-file__body :global(.field-text) {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
-	.ui-file__control::file-selector-button {
-		height: var(--grid);
-		margin-right: 8px;
+	.ui-file__control {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
 		border: 0;
-		border-radius: 0;
-		background: var(--field-live, #ff3b30);
-		color: var(--field-ink, #050508);
-		font: inherit;
-		font-size: 10px;
+		opacity: 0;
 		cursor: pointer;
+	}
+
+	.ui-file:has(.ui-file__control:focus-visible) .ui-file__row {
+		outline: 1px dotted var(--field-live, #ff3b30);
+		outline-offset: 4px;
+	}
+
+	.ui-file:has(.ui-file__control:disabled) {
+		opacity: 0.52;
+		cursor: not-allowed;
 	}
 </style>
